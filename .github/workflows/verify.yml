@@ -1,0 +1,24 @@
+name: verify
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python checks
+        run: for f in check_facts check_count verify_certs recheck_main; do python3 -I checks/$f.py; done
+      - name: No forbidden words
+        run: "! grep -nE '\\bsorry\\b|native_decide|^axiom|implemented_by|\\bunsafe\\b' lean/*.lean"
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          use-mathlib-cache: true
+      - name: Axioms and kernel replay
+        run: |
+          printf 'import NecMain\n#print axioms GeodeticPetersen.necessity\n' > /tmp/ax.lean
+          lake env lean /tmp/ax.lean | tee /tmp/ax.txt
+          grep -F "[propext, Classical.choice, Quot.sound]" /tmp/ax.txt
+          for m in NecBase NecDefs NecMetric NecSys NecA NecRule NecB1a NecB1 NecB2 NecB4 NecMain; do lake env leanchecker $m && echo "replayed $m"; done

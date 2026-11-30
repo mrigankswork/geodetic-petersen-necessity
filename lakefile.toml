@@ -1,0 +1,13 @@
+name = "geodeticPetersen"
+defaultTargets = ["GeodeticPetersen"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "GeodeticPetersen"
+srcDir = "lean"
+roots = ["NecMain", "Sanity"]
+globs = ["NecBase", "NecDefs", "NecMetric", "NecSys", "NecA", "NecRule", "NecB1a", "NecB1", "NecB2", "NecB4", "NecMain", "Sanity"]
