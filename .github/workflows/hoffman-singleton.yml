@@ -1,0 +1,37 @@
+name: hoffman-singleton
+on:
+  push:
+    paths: ['hoffman-singleton/**', '.github/workflows/hoffman-singleton.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the solver and the two checkers (pinned)
+        run: |
+          mkdir -p "$RUNNER_TEMP/t"; cd "$RUNNER_TEMP/t"
+          git clone -q https://github.com/arminbiere/cadical && git -C cadical checkout -q 6b3d70b9ce00ecbce3f829bab76d185f0e92618c
+          git clone -q https://github.com/marijnheule/drat-trim && git -C drat-trim checkout -q 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          git clone -q https://github.com/tanyongkiam/cake_lpr && git -C cake_lpr checkout -q 033aad53d1733bd4b8ca41cf6f1b5fb5d84f8de2
+          (cd cadical && ./configure && make -j4) > build.log 2>&1 || { tail -30 build.log; exit 1; }
+          gcc -O2 -o lrat-check drat-trim/lrat-check.c
+          make -C cake_lpr cake_lpr
+      - name: Controls
+        working-directory: hoffman-singleton
+        env: { CADICAL: "${{ runner.temp }}/t/cadical/build/cadical", WORK: "${{ runner.temp }}/w" }
+        run: |
+          python3 lin_check.py | tee /tmp/l.txt; diff /tmp/l.txt lin_check.log
+          mkdir -p "$WORK"; python3 petersen_control.py | tee /tmp/p.txt; diff /tmp/p.txt petersen_control.log
+      - name: The 28 steps
+        working-directory: hoffman-singleton
+        env: { CADICAL: "${{ runner.temp }}/t/cadical/build/cadical", LRAT_CHECK: "${{ runner.temp }}/t/lrat-check", CAKE_LPR: "${{ runner.temp }}/t/cake_lpr/cake_lpr", WORK: "${{ runner.temp }}/w" }
+        run: |
+          set -o pipefail
+          python3 hs_cert.py | tee /tmp/chain.txt
+          grep -qx "ALL 28 STEPS VERIFIED" /tmp/chain.txt
+          test "$(grep -c 'lrat-check True | cake_lpr True' /tmp/chain.txt)" = 28
+          diff <(grep -o 'sha256 .*' /tmp/chain.txt) <(grep -o 'sha256 .*' hs_cert.log) && echo "all 28 formulas identical to the published log"

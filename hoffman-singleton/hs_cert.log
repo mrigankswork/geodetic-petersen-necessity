@@ -1,0 +1,33 @@
+15 types + K7: complete, pairwise non-isomorphic
+BASE, BL, L1, L2b, L3, L4 are invariant under the three verified generators
+control: the model of HS itself (all lengths 1) satisfies every clause
+BL clauses of one directed edge: 1008, orbits: 8
+0-BL0      solve 1s proof 6MB | lrat-check True | cake_lpr True | check 1s | sampled peak 169 MB | cnf sha256 d083a6b9f9e0d4ec
+0-BL1      solve 3s proof 22MB | lrat-check True | cake_lpr True | check 2s | sampled peak 985 MB | cnf sha256 e19f2c47c3785ff7
+0-BL2      solve 2s proof 10MB | lrat-check True | cake_lpr True | check 1s | sampled peak 184 MB | cnf sha256 9aafd60a393e9e4d
+0-BL3      solve 5s proof 34MB | lrat-check True | cake_lpr True | check 2s | sampled peak 1009 MB | cnf sha256 50b52e805e0bad02
+0-BL4      solve 2s proof 11MB | lrat-check True | cake_lpr True | check 1s | sampled peak 185 MB | cnf sha256 2cd8aa933a1e29d5
+0-BL5      solve 2s proof 12MB | lrat-check True | cake_lpr True | check 1s | sampled peak 191 MB | cnf sha256 d2a409cdcf874756
+0-BL6      solve 2s proof 13MB | lrat-check True | cake_lpr True | check 2s | sampled peak 1009 MB | cnf sha256 7ac7e104f4d36949
+0-BL7      solve 3s proof 23MB | lrat-check True | cake_lpr True | check 2s | sampled peak 1017 MB | cnf sha256 f00b0f8d16871191
+1-gamma0   solve 2s proof 13MB | lrat-check True | cake_lpr True | check 2s | sampled peak 1446 MB | cnf sha256 8d9cc2aeec2c2489
+1-gamma3   solve 5s proof 46MB | lrat-check True | cake_lpr True | check 3s | sampled peak 1703 MB | cnf sha256 aee3da4ec57eb572
+1-gamma4   solve 1s proof 1MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 6dc9e0cb58f67d0d
+1-gamma5   solve 1s proof 1MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 9d4e0b49b4c673ff
+2-univ     solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 1e7300a0badaa930
+2-P7       solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 8a33dd9da683b32a
+2-C7       solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 9f6b96fba0f51cbf
+2-P5P2     solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 d1bbe886b36f77f4
+2-C5P2     solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 2a9f9997ca180a43
+2-P4P3     solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 cc799c1f6a09faa6
+2-P4C3     solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 88ad96d5cffb0c22
+2-C4P3     solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 907ed998afc6d6c9
+2-C4C3     solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 2ba83ff258b5b018
+2-P3P2P2   solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 8e03d873f3cefcd0
+2-C3P2P2   solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 a9a2ae67c69e9d8c
+2-star+1   solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 51bb6c74c7b0577c
+2-star+2   solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 b500deae69983f38
+2-star+3   solve 1s proof 0MB | lrat-check True | cake_lpr True | check 1s | sampled peak 40 MB | cnf sha256 715b80b3f1dbb64e
+3-K2v5     solve 50s proof 218MB | lrat-check True | cake_lpr True | check 8s | sampled peak 1705 MB | cnf sha256 f812e4d9ea54ce65
+4-star     solve 1s proof 2MB | lrat-check True | cake_lpr True | check 2s | sampled peak 1541 MB | cnf sha256 64284a17c20deb2f
+ALL 28 STEPS VERIFIED

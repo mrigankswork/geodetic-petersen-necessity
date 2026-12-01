@@ -1,4 +1,6 @@
-# Geodetic subdivisions of the Petersen graph: the three conditions are necessary
+# Geodetic subdivisions of the Petersen graph and of the Hoffman-Singleton graph: the three conditions are necessary
+
+This page describes the Petersen graph (Lean proof). **The Hoffman-Singleton graph (computer-assisted proof, added 1 December 2026) has its own folder: [hoffman-singleton/](hoffman-singleton/README.md).**
 
 A graph is *geodetic* if every two vertices are joined by exactly one shortest path. Let G be a graph homeomorphic to the Petersen graph (every edge replaced by
 a path of at least one edge, a *segment*). C. E. Frasser ([arXiv 2202.10663](https://arxiv.org/abs/2202.10663), section 3.A, first statement) conjectured that three
@@ -27,7 +29,8 @@ The Lean proof uses only the axioms `propext`, `Classical.choice`, `Quot.sound`;
 receives x e new vertices), which represent every subdivision of the Petersen graph; that its `IsCyc` describes exactly the cycles with five or six segments was checked by hand, not in Lean.
 
 ## What is not claimed
-- The second statement of section 3.A (the Hoffman-Singleton graph and a possible Moore graph of degree 57) is **open** here.
+- The second statement of section 3.A (Moore graphs of degree k >= 3 other than K_n, n >= 5) is proved here for the Petersen graph (Lean) and the Hoffman-Singleton graph ([computer-assisted, not in Lean](hoffman-singleton/README.md)).
+  For K4 it is stated by Frasser and Vostrov, after Stemple (not re-proved here). For the hypothetical Moore graph of degree 57 it is **open**.
 - The number of isomorphism classes is not treated.
 
 ## Related work and credit
@@ -36,7 +39,7 @@ receives x e new vertices), which represent every subdivision of the Petersen gr
 - F. Stober and A. Weiss, *Geodetic graphs: experiments and new constructions*, [arXiv 2308.08970](https://arxiv.org/abs/2308.08970): all geodetic graphs with at most 25 vertices; they note that
   characterizing the geodetic subdivisions of a given geodetic graph is open.
 - NOELOO6, [unsolved-science pull request 2124](https://github.com/Okidoki9903/unsolved-science/pull/2124) (30 November 2026): the labelled count and the number of isomorphism classes *inside the family
-  of sufficient vectors*, a counterexample to the formula for isomorphism classes in Remark 4 of Frasser and Vostrov, and results for the Hoffman-Singleton system. It calls the necessity conjecture "the remaining step".
+  of sufficient vectors*, a counterexample to the formula for isomorphism classes in Remark 4 of Frasser and Vostrov, and that the Hoffman-Singleton lengths satisfying the conditions are all equal and odd. It calls the necessity conjecture "the remaining step".
   The count C(d+3,5) inside that family is theirs; the necessity theorem is what is added here.
 
 ## Reproduce
@@ -50,5 +53,6 @@ Lean 4 v4.33.1 and Mathlib v4.33.1 (pinned in `lake-manifest.json`).
 lean/        NecBase, NecDefs (statement), NecMetric, NecSys, NecA, NecRule, NecB1a, NecB1, NecB2, NecB4, NecMain (theorem), Sanity
 proofs/      necessity.md, count.md
 checks/      Python 3 standard library only
+hoffman-singleton/  statement and status (README.md), proof (PROOF.md), certificate script and log, controls
 ```
 Licences: code MIT (`LICENSE`), text CC BY 4.0 (`LICENSE-docs.md`).
