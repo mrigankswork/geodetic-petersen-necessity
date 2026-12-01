@@ -11,7 +11,7 @@ jobs:
       - name: Python checks
         run: for f in check_facts check_count verify_certs recheck_main; do python3 -I checks/$f.py; done
       - name: No forbidden words
-        run: "! grep -nE '\\bsorry\\b|native_decide|^axiom|implemented_by|\\bunsafe\\b' lean/*.lean"
+        run: "! grep -nE '\\bsorry\\b|native_decide|^axiom|implemented_by|\\bunsafe\\b' lean/*.lean moore-diameter-two/lean/*.lean"
       - uses: leanprover/lean-action@v1
         with:
           build: true
@@ -22,3 +22,10 @@ jobs:
           lake env lean /tmp/ax.lean | tee /tmp/ax.txt
           grep -F "[propext, Classical.choice, Quot.sound]" /tmp/ax.txt
           for m in NecBase NecDefs NecMetric NecSys NecA NecRule NecB1a NecB1 NecB2 NecB4 NecMain; do lake env leanchecker $m && echo "replayed $m"; done
+      - name: Moore graphs of degree at least 7, checks, axioms and kernel replay
+        run: |
+          (cd moore-diameter-two/checks && python3 -I lemma_check.py && python3 lemma_check2.py)
+          printf 'import MSanity\n#print axioms GeodeticMoore.uniform\n#print axioms GeodeticMoore.necessity\n#print axioms GeodeticMoore.hs_uniform\n#print axioms GeodeticMoore.degree57_uniform\n#print axioms GeodeticMoore.hs_geodetic\n' > /tmp/ax2.lean
+          lake env lean /tmp/ax2.lean | tee /tmp/ax2.txt
+          test "$(grep -cF '[propext, Classical.choice, Quot.sound]' /tmp/ax2.txt)" = 5
+          set -e; for m in MBase MMetric MSys MSplit MMoore MCount MMain MHSData MHS MSanity; do lake env leanchecker $m; echo "replayed $m"; done

@@ -63,7 +63,7 @@ Assume all turns are good. Then T_s consists of the paths with at most two segme
 ## 6. Scope
 Frasser's second statement concerns Moore graphs of diameter d and degree k >= 3 other than K_n, n >= 5. For d >= 3 there are none (Damerell; Bannai and Ito); for d = 1 the only one is K4; for d = 2 the degree is 3 (Petersen), 7 (HS) or 57 (Hoffman and
 Singleton; existence unknown). K4: Frasser and Vostrov state the conditions as necessary and sufficient, after Stemple (not re-checked here). Petersen: separate theorem, Lean proof at github.com/mrigankswork/geodetic-petersen-necessity. HS: this theorem.
-The hypothetical degree-57 case stays open. By (0) section 1 applies to it; by section 5 only the proof that all turns are good is missing there.
+Degree 57 is not covered by this proof (by section 5 only the proof that all turns are good is missing). It was covered later on 1 December 2026, with a proof for every degree k >= 7: see ../moore-diameter-two/PROOF.md.
 
 ## 7. Files
 hs_cert.py (graph, encoding, automorphisms, types, chain; imports only the Python standard library), hs_cert.log (its output; the memory peaks there are sampled, so lower bounds), lin_check.py, petersen_control.py and their logs (controls,

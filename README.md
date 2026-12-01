@@ -1,6 +1,13 @@
-# Geodetic subdivisions of the Petersen graph and of the Hoffman-Singleton graph: the three conditions are necessary
+# Geodetic subdivisions of Moore graphs: Frasser's three conditions are necessary
 
-This page describes the Petersen graph (Lean proof). **The Hoffman-Singleton graph (computer-assisted proof, added 1 December 2026) has its own folder: [hoffman-singleton/](hoffman-singleton/README.md).**
+| Moore graph | result | where |
+|---|---|---|
+| Petersen (degree 3) | necessity, Lean 4 | this page |
+| **every Moore graph of diameter 2 and degree >= 7** (Hoffman-Singleton; degree 57 if it exists) | all segments have one common odd length, so necessity: two-page proof by hand and **Lean 4** (added 1 December 2026) | [moore-diameter-two/](moore-diameter-two/README.md) |
+| Hoffman-Singleton (degree 7) | the same, independently: computer-assisted, 28 LRAT certificates | [hoffman-singleton/](hoffman-singleton/README.md) |
+
+With K4 (Frasser and Vostrov, after Stemple) and the known non-existence theorems this settles the necessity conjecture of section 3.A of [arXiv 2202.10663](https://arxiv.org/abs/2202.10663) (Moore graphs of degree at least 3 other than K_n, n >= 5); details and caveats in
+[moore-diameter-two/](moore-diameter-two/README.md). The rest of this page describes the Petersen graph.
 
 A graph is *geodetic* if every two vertices are joined by exactly one shortest path. Let G be a graph homeomorphic to the Petersen graph (every edge replaced by
 a path of at least one edge, a *segment*). C. E. Frasser ([arXiv 2202.10663](https://arxiv.org/abs/2202.10663), section 3.A, first statement) conjectured that three
@@ -29,8 +36,7 @@ The Lean proof uses only the axioms `propext`, `Classical.choice`, `Quot.sound`;
 receives x e new vertices), which represent every subdivision of the Petersen graph; that its `IsCyc` describes exactly the cycles with five or six segments was checked by hand, not in Lean.
 
 ## What is not claimed
-- The second statement of section 3.A (Moore graphs of degree k >= 3 other than K_n, n >= 5) is proved here for the Petersen graph (Lean) and the Hoffman-Singleton graph ([computer-assisted, not in Lean](hoffman-singleton/README.md)).
-  For K4 it is stated by Frasser and Vostrov, after Stemple (not re-proved here). For the hypothetical Moore graph of degree 57 it is **open**.
+- Whether a Moore graph of degree 57 exists is open; the theorem about it is conditional. K4 is quoted from Frasser and Vostrov, after Stemple (not re-proved here). Sufficiency is theirs and not in Lean.
 - The number of isomorphism classes is not treated.
 
 ## Related work and credit
@@ -53,6 +59,7 @@ Lean 4 v4.33.1 and Mathlib v4.33.1 (pinned in `lake-manifest.json`).
 lean/        NecBase, NecDefs (statement), NecMetric, NecSys, NecA, NecRule, NecB1a, NecB1, NecB2, NecB4, NecMain (theorem), Sanity
 proofs/      necessity.md, count.md
 checks/      Python 3 standard library only
+moore-diameter-two/ every Moore graph of diameter 2, degree >= 7: statement (README.md), proof (PROOF.md), Lean 4 (lean/), checks
 hoffman-singleton/  statement and status (README.md), proof (PROOF.md), certificate script and log, controls
 ```
 Licences: code MIT (`LICENSE`), text CC BY 4.0 (`LICENSE-docs.md`).

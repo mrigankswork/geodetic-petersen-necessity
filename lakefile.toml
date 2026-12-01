@@ -1,5 +1,5 @@
 name = "geodeticPetersen"
-defaultTargets = ["GeodeticPetersen"]
+defaultTargets = ["GeodeticPetersen", "GeodeticMoore"]
 
 [[require]]
 name = "mathlib"
@@ -11,3 +11,9 @@ name = "GeodeticPetersen"
 srcDir = "lean"
 roots = ["NecMain", "Sanity"]
 globs = ["NecBase", "NecDefs", "NecMetric", "NecSys", "NecA", "NecRule", "NecB1a", "NecB1", "NecB2", "NecB4", "NecMain", "Sanity"]
+
+[[lean_lib]]
+name = "GeodeticMoore"
+srcDir = "moore-diameter-two/lean"
+roots = ["MMain", "MHS", "MSanity"]
+globs = ["MBase", "MMetric", "MSys", "MSplit", "MMoore", "MCount", "MMain", "MHSData", "MHS", "MSanity"]
